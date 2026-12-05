@@ -1,3 +1,4 @@
+
 ---
 import MetaPage from "@/components/MetaPage.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
@@ -6,21 +7,63 @@ import { getCollection } from "astro:content"
 
 const projects = (await getCollection("projects")).sort(
   (a, b) =>
-    (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0),
+    (b.data.startDate?.getTime() ?? 0) -
+    (a.data.startDate?.getTime() ?? 0),
 )
 ---
 
 <Layout>
   <MetaPage slot="head" title="Projects" />
-  <ul>
-    {projects.map((project) => <ProjectCard project={project} />)}
-  </ul>
+
+  <section class="projects">
+    <h1>Projects</h1>
+
+    <p class="description">
+      Personal projects, security tools and experiments.
+    </p>
+
+    <hr />
+
+    {projects.length > 0 ? (
+      <ul>
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </ul>
+    ) : (
+      <p class="empty">No projects yet. Stay tuned!</p>
+    )}
+  </section>
 </Layout>
 
 <style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .description,
+  .empty {
+    color: var(--muted-foreground);
+    font-size: var(--step-0);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
   ul {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);
+    padding: 0;
+    margin: 0;
   }
 </style>

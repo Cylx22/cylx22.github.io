@@ -9,15 +9,56 @@ const posts = await getPosts()
 
 <Layout>
   <MetaPage slot="head" title="Blog" />
-  <ul>
-    {posts.map((post) => <BlogCard post={post} />)}
-  </ul>
+
+  <section class="blog">
+    <h1>Blog</h1>
+
+    <p class="description">
+      Security research, penetration testing methodologies and technical notes.
+    </p>
+
+    <hr />
+
+    {posts.length > 0 ? (
+      <ul>
+        {posts.map((post) => <BlogCard post={post} />)}
+      </ul>
+    ) : (
+      <p class="empty">No posts yet. Stay tuned!</p>
+    )}
+  </section>
 </Layout>
 
 <style>
+  .blog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .description,
+  .empty {
+    color: var(--muted-foreground);
+    font-size: var(--step-0);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
   ul {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);
+    padding: 0;
+    margin: 0;
   }
 </style>
