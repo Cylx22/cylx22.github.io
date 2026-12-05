@@ -1,0 +1,276 @@
+
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+
+const interests = [
+  "Web Security",
+  "Active Directory",
+  "Internal Pentesting",
+  "Privilege Escalation",
+  "Vulnerability Research",
+  "Red Teaming",
+]
+
+const certifications = [
+  {
+    name: "HTB Certified Penetration Testing Specialist",
+    acronym: "CPTS",
+  },
+  {
+    name: "HTB Certified Web Exploitation Specialist",
+    acronym: "CWES",
+  },
+]
+---
+
+<Layout>
+  <MetaPage slot="head" title="About" />
+
+  <section class="about">
+    <h1>About</h1>
+
+    <header class="profile">
+      <img
+        src="/static/avatar.png"
+        alt="Cylx's pixel art avatar"
+        width="100"
+        height="100"
+      />
+
+      <div class="profile-info">
+        <h2>Cylx</h2>
+        <p class="subtitle">Offensive Security & Research</p>
+        <p class="location">France</p>
+      </div>
+    </header>
+
+    <hr />
+
+    <prose-content>
+      <h2>Whoami</h2>
+
+      <p>I'm Cylx, a French penetration tester.</p>
+
+      <p>
+        I enjoy exploring complex systems, understanding
+        their weaknesses and discovering new attack vectors.
+      </p>
+
+      <p>
+        This website serves as my personal knowledge base
+        and technical portfolio, where I share penetration
+        testing write-ups, security research, methodologies
+        and technical notes.
+      </p>
+    </prose-content>
+
+    <section>
+      <h2>Areas of interest</h2>
+
+      <div class="interests">
+        {interests.map((interest) => (
+          <span class="interest">{interest}</span>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+
+      <div class="certifications">
+        {certifications.map(({ name, acronym }) => (
+          <div class="certification">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="6" />
+              <path d="M8.21 12.89 7 22l5-3 5 3-1.21-9.12" />
+            </svg>
+
+            <div class="certification-info">
+              <span class="certification-name">{name}</span>
+              <span class="certification-acronym">
+                {acronym}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="disclaimer" class="disclaimer">
+      <h2>Disclaimer</h2>
+
+      <p>
+        All content published on this website is provided
+        for educational and informational purposes only.
+      </p>
+
+      <p>
+        The techniques and tools described are intended
+        exclusively for use in controlled environments
+        or on systems for which you have explicit authorization.
+      </p>
+    </section>
+  </section>
+</Layout>
+
+<style>
+  .about {
+    --profile-accent: color-mix(
+      in srgb,
+      var(--foreground) 55%,
+      #a69bc9 45%
+    );
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    color: var(--muted-foreground);
+    font-size: var(--step-0);
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .profile img {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  h2 {
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0 0 .75rem;
+  }
+
+  .profile h2 {
+    font-size: var(--step-2);
+    margin: 0;
+  }
+
+  .subtitle {
+    color: var(--profile-accent);
+    font-size: var(--step--1);
+    margin: 0;
+  }
+
+  .location {
+    font-size: var(--step--1);
+    margin: 0;
+  }
+
+  hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .interest {
+    padding: .3rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--profile-accent);
+    background: color-mix(
+      in srgb,
+      var(--profile-accent) 6%,
+      transparent
+    );
+    font-size: var(--step--1);
+  }
+
+  .certifications {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .certification {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+  }
+
+  .certification svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--profile-accent);
+  }
+
+  .certification-info {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+  }
+
+  .certification-name {
+    color: var(--foreground);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .certification-acronym {
+    color: var(--profile-accent);
+    font-size: var(--step--1);
+  }
+
+  .disclaimer {
+    font-size: var(--step--1);
+    line-height: 1.7;
+  }
+
+  .disclaimer p {
+    margin: 0 0 .75rem;
+  }
+
+  @media (max-width: 640px) {
+    .profile {
+      gap: 1rem;
+    }
+
+    .profile img {
+      width: 80px;
+      height: 80px;
+    }
+  }
+</style>

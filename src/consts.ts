@@ -1,3 +1,4 @@
+
 import type { SvgComponent } from "astro/types"
 import GitHub from "@/assets/icons/github.svg"
 import HackTheBox from "@/assets/icons/hackthebox.svg"
@@ -13,9 +14,11 @@ export const SITE = {
 } as const
 
 export const NAVIGATION = [
+  { href: "/", label: "Home" },
   { href: "/blog", label: "Blog" },
+  { href: "/write-ups", label: "Write-ups" },
   { href: "/projects", label: "Projects" },
-  { href: "/authors", label: "Authors" },
+  { href: "/about", label: "About" },
 ]
 
 export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [

@@ -1,0 +1,66 @@
+---
+import BlogCard from "@/components/BlogCard.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getPosts } from "@/lib/content"
+
+const posts = (await getPosts()).filter(
+  (post) => post.data.category === "write-ups"
+)
+---
+
+<Layout>
+  <MetaPage slot="head" title="Write-ups" />
+
+  <section class="write-ups">
+    <h1>Write-ups</h1>
+
+    <p class="description">
+      Security challenges, vulnerable machines and CTF write-ups.
+    </p>
+
+    <hr />
+
+    {posts.length > 0 ? (
+      <ul>
+        {posts.map((post) => <BlogCard post={post} />)}
+      </ul>
+    ) : (
+      <p class="empty">No write-ups yet. Stay tuned!</p>
+    )}
+  </section>
+</Layout>
+
+<style>
+  .write-ups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .description,
+  .empty {
+    color: var(--muted-foreground);
+    font-size: var(--step-0);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: 0;
+    margin: 0;
+  }
+</style>
