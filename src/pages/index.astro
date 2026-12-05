@@ -1,108 +1,261 @@
+
 ---
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
+import { getPosts } from "@/lib/content"
+import { SOCIALS } from "@/consts"
+
+const posts = (await getPosts()).slice(0, 3)
+
+const profileLinks = SOCIALS.filter(
+  (social) =>
+    social.label === "GitHub" ||
+    social.label === "Hack The Box"
+)
 ---
 
 <Layout>
   <MetaPage slot="head" />
-  <dictionary-entry>
-    <h1>er·u·dite</h1>
-    <etymology-span>
-      <ipa-span>/ˈer(y)əˌdīt/</ipa-span>
-      adj. [L. <i>ēruditus</i>, instructed, pp. of <i>ērudīre</i> to instruct,
-      polish, lit. to free from roughness, f. ē- out + <i>rudis</i> rough,
-      untrained]
-    </etymology-span>
-    <ol>
-      <li>
-        having or showing deep, wide-ranging knowledge acquired through study;
-        learned (<i>an erudite scholar</i>).
-      </li>
-      <li>
-        (of writing, speech, or argument) reflecting such knowledge; scholarly (<i
-          >an erudite footnote</i
-        >).
-      </li>
-    </ol>
-    <hr>
+
+  <section class="home">
+
+    <header class="profile">
+      <img
+        class="avatar"
+        src="/static/avatar.png"
+        alt="Cylx's pixel art avatar"
+        width="420"
+        height="420"
+      />
+
+      <div class="profile-info">
+        <h1>Cylx</h1>
+        <p class="subtitle">Offensive Security & Research</p>
+
+        <div class="profile-links">
+          {profileLinks.map(({ href, label, icon: Icon }) => (
+            <a
+              href={href}
+              title={label}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon aria-hidden="true" width="18" height="18" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+
     <prose-content>
       <p>
-        astro-erudite is
-        <a href="https://enscribe.dev" target="_blank" rel="noopener noreferrer"
-          >enscribe</a
-        >'s opinionated, unstyled static blogging template built with
-        <a href="https://astro.build" target="_blank" rel="noopener noreferrer"
-          >Astro</a
-        >
-        and native CSS. astro-erudite uses no UI or CSS framework and contains
-        minimal dependencies.
+        Exploring offensive security, breaking things in labs,
+        and documenting what I learn along the way.
       </p>
+
       <p>
-        To use this template, check out the
-        <a
-          href="https://github.com/jktrn/astro-erudite"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub</a
-        >
-        repository. To learn more about why this template exists, read this blog
-        post: <a href="/blog/introducing-v2">Introducing astro-erudite v2</a>.
+        This is my personal collection of write-ups,
+        security research and technical notes.
       </p>
     </prose-content>
-  </dictionary-entry>
+
+    <hr />
+
+    <section class="recent-posts">
+      <div class="section-header">
+        <h2>Recent posts</h2>
+        <a class="view-all" href="/blog">View all →</a>
+      </div>
+
+      {posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="post">
+              <a class="post-title" href={`/blog/${post.id}`}>
+                {post.data.title}
+              </a>
+
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "2-digit",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+
+              <div class="post-tags">
+                {post.data.tags?.slice(0, 3).map((tag) => (
+                  <span>#{tag}</span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No posts yet. Stay tuned!</p>
+      )}
+    </section>
+
+  </section>
 </Layout>
 
 <style>
-  dictionary-entry {
-    display: block;
+  .home {
+    --profile-accent: color-mix(
+      in srgb,
+      var(--foreground) 55%,
+      #a69bc9 45%
+    );
+
     font-size: var(--step-0);
     color: var(--muted-foreground);
+  }
 
-    @media (width >= 64rem) {
-      margin-block-start: -0.2em;
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-block-end: var(--space-m);
+  }
+
+  .avatar {
+    width: clamp(80px, 22vw, 112px);
+    height: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+
+  .subtitle {
+    font-size: var(--step--1);
+    color: var(--profile-accent);
+  }
+
+  .profile-links {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-block-start: 0.4rem;
+  }
+
+  .profile-links a {
+    display: inline-flex;
+    color: var(--muted-foreground);
+    transition: color 150ms ease;
+  }
+
+  .profile-links a:hover {
+    color: var(--profile-accent);
+  }
+
+  .profile-links :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+  }
+
+  prose-content {
+    display: block;
+    margin-block-start: var(--space-s);
+  }
+
+  hr {
+    margin-block: var(--space-m);
+    border-block-start: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: var(--space-s);
+  }
+
+  h2 {
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+  }
+
+  .view-all {
+    font-size: var(--step--1);
+    color: var(--profile-accent);
+    text-decoration: none;
+  }
+
+  .view-all:hover {
+    text-decoration: underline;
+  }
+
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-title {
+    color: var(--foreground);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .post-title:hover {
+    color: var(--profile-accent);
+  }
+
+  time {
+    font-size: var(--step--1);
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+
+  .post-tags {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: var(--step--1);
+    color: var(--profile-accent);
+  }
+
+  @media (width < 40rem) {
+    .profile {
+      gap: 1rem;
     }
 
-    ipa-span {
-      opacity: 0.6;
+    .post {
+      grid-template-columns: 1fr;
     }
 
-    h1 {
-      font-size: var(--step-2);
-      line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
-      color: var(--foreground);
-      margin-block-end: var(--space-2xs);
-    }
-
-    ol {
-      margin-block-start: var(--space-xs);
-      list-style: none;
-
-      li {
-        padding-inline-start: 1em;
-        text-indent: -1em;
-
-        &::before {
-          content: counter(list-item);
-          display: inline-block;
-          inline-size: 1em;
-          text-indent: 0;
-          font-weight: var(--font-weight-medium);
-        }
-
-        + li {
-          margin-block-start: var(--space-3xs);
-        }
-      }
-    }
-
-    hr {
-      margin-block: var(--space-m);
-      border-block-start: 2px solid var(--border);
-    }
-
-    prose-content {
-      margin-block-start: var(--space-xs);
+    .post-tags {
+      grid-column: 1;
     }
   }
 </style>

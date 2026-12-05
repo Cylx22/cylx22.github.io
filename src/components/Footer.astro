@@ -1,6 +1,7 @@
 ---
 import SocialIcons from "@/components/SocialIcons.astro"
-import { SITE, SOCIALS } from "@/consts"
+import { SITE, SOCIALS, DISCORD_USERNAME } from "@/consts"
+import Discord from "@/assets/icons/discord.svg"
 ---
 
 <footer>
@@ -8,7 +9,13 @@ import { SITE, SOCIALS } from "@/consts"
     &copy; {new Date().getFullYear()}
     {SITE.title}
   </p>
+  <div class="footer-socials">
+  <span class="discord-profile" title="Discord">
+    <Discord aria-hidden="true" />
+    {DISCORD_USERNAME}
+  </span>
   <SocialIcons links={SOCIALS} />
+</div>
 </footer>
 
 <style>
@@ -27,5 +34,28 @@ import { SITE, SOCIALS } from "@/consts"
       font-size: var(--step--1);
       color: var(--muted-foreground);
     }
+  }
+
+  .footer-socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .discord-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    user-select: text;
+  }
+
+  .discord-profile svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: currentColor;
   }
 </style>
