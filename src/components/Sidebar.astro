@@ -1,5 +1,4 @@
 ---
-import Logo from "@/assets/logo.svg"
 import ThemeToggle from "@/components/ThemeToggle.astro"
 import { NAVIGATION, SITE } from "@/consts"
 import { normalizePath } from "@/lib/utils"
@@ -16,8 +15,7 @@ const section = NAVIGATION.find(
 <aside data-bar>
   <sidebar-inner>
     <a href="/" aria-label={SITE.title}>
-      <Logo />
-      <span>{SITE.title}</span>
+      <span>Cylx</span>
     </a>
     <nav>
       <ul>
@@ -93,24 +91,11 @@ const section = NAVIGATION.find(
     > a {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
       width: fit-content;
       font-weight: var(--font-weight-medium);
       font-size: var(--step-0);
       color: var(--foreground);
       text-decoration-line: none;
-
-      svg {
-        inline-size: 1.125rem;
-        block-size: 1.125rem;
-        flex-shrink: 0;
-      }
-
-      @media (width < 26rem) {
-        span {
-          display: none;
-        }
-      }
     }
 
     @media (width < 64rem) {
@@ -118,6 +103,11 @@ const section = NAVIGATION.find(
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+    }
+
+    @media (width < 40rem) {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
@@ -132,7 +122,7 @@ const section = NAVIGATION.find(
 
       &:hover,
       &[aria-current="page"] {
-        color: var(--foreground);
+        color: var(--accent);
       }
     }
 
@@ -156,6 +146,7 @@ const section = NAVIGATION.find(
       flex-direction: row;
       align-items: center;
       gap: var(--space-s);
+      flex-wrap: wrap;
 
       ul {
         display: none;
