@@ -1,0 +1,123 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout>
+  <MetaPage slot="head" title="Search" />
+
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="/pagefind/pagefind-component-ui.css"
+  />
+
+  <script
+    is:inline
+    type="module"
+    src="/pagefind/pagefind-component-ui.js"
+  ></script>
+
+  <section class="search-page" data-pagefind-ignore="all">
+    <h1>Search</h1>
+
+    <p class="description">
+      Search across write-ups, research and technical notes.
+    </p>
+
+    <hr />
+
+    <div class="search-container">
+      <pagefind-input
+        placeholder="Search articles..."
+      ></pagefind-input>
+
+      <pagefind-summary></pagefind-summary>
+
+      <pagefind-results></pagefind-results>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .search-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .description {
+    color: var(--muted-foreground);
+    font-size: var(--step-0);
+  }
+
+  hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  .search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    --pf-input-height: 48px;
+    --pf-input-font-size: 16px;
+    --pf-result-title-font-size: 18px;
+    --pf-result-excerpt-font-size: 14px;
+    --pf-summary-font-size: 14px;
+    --pf-results-gap: 12px;
+    --pf-border-radius: 6px;
+
+    --pf-text: #202020;
+    --pf-text-secondary: #646464;
+    --pf-text-muted: #646464;
+    --pf-background: #f9f9f9;
+    --pf-border: #d9d9d9;
+    --pf-border-focus: #71618f;
+    --pf-outline-focus: #71618f;
+    --pf-hover: #eeeaf4;
+    --pf-mark: #71618f;
+    --pf-skeleton: #eeeeee;
+    --pf-skeleton-shine: #f5f5f5;
+  }
+
+  :global(html[data-theme="dark"]) .search-container {
+    --pf-text: #eeeeee;
+    --pf-text-secondary: #b4b4b4;
+    --pf-text-muted: #999999;
+    --pf-background: #191919;
+    --pf-border: #3a3a3a;
+    --pf-border-focus: #b5a7d6;
+    --pf-outline-focus: #b5a7d6;
+    --pf-hover: #222222;
+    --pf-mark: #b5a7d6;
+    --pf-skeleton: #252525;
+    --pf-skeleton-shine: #303030;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme="light"])) .search-container {
+      --pf-text: #eeeeee;
+      --pf-text-secondary: #b4b4b4;
+      --pf-text-muted: #999999;
+      --pf-background: #191919;
+      --pf-border: #3a3a3a;
+      --pf-border-focus: #b5a7d6;
+      --pf-outline-focus: #b5a7d6;
+      --pf-hover: #222222;
+      --pf-mark: #b5a7d6;
+      --pf-skeleton: #252525;
+      --pf-skeleton-shine: #303030;
+    }
+  }
+</style>

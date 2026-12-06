@@ -37,9 +37,16 @@ const blog = defineCollection({
       ]).default("other"),
       platform: z.enum([
         "hackthebox",
-        "tryhackme",
-        "vulnhub",
-        "ctf",
+      ]).optional(),
+      difficulty: z.enum([
+        "easy",
+        "medium",
+        "hard",
+        "insane",
+      ]).optional(),
+      os: z.enum([
+        "windows",
+        "linux",
         "other",
       ]).optional(),
       authors: z.array(reference("authors")),

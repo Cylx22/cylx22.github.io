@@ -7,29 +7,30 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "format": "biome format --write .",
     "format:check": "biome format ."
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.3.2",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@expressive-code/plugin-collapsible-sections": "^0.42.0",
-    "@expressive-code/plugin-line-numbers": "^0.42.0",
-    "astro": "^7.0.2",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@expressive-code/plugin-collapsible-sections": "0.42.0",
+    "@expressive-code/plugin-line-numbers": "0.42.0",
+    "astro": "^7.4.14",
     "github-slugger": "^2.0.0",
-    "hast-util-select": "^6.0.4",
-    "hast-util-to-html": "^9.0.5",
-    "hastscript": "^9.0.1",
-    "satteri-expressive-code": "^0.1.15",
-    "temml": "^0.13.3"
+    "hast-util-select": "^7.0.0",
+    "hast-util-to-html": "^9.0.7",
+    "hastscript": "^9.0.3",
+    "satteri-expressive-code": "^0.1.32",
+    "temml": "^0.14.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@biomejs/biome": "^2.5.1",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.10",
+    "pagefind": "1.6.0",
+    "typescript": "6.0.3"
   }
 }
