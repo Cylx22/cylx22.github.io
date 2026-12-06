@@ -5,12 +5,12 @@ import HackTheBox from "@/assets/icons/hackthebox.svg"
 import RSS from "@/assets/icons/rss.svg"
 
 export const SITE = {
-  title: "Cylx",
+  title: "Cylx's Blog",
   description: "Offensive security, pentest write-ups and security research.",
   locale: "en-US",
   dir: "ltr",
-  defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
+  defaultPageImage: "/static/cylx-social.png",
+  defaultPostImage: "/static/cylx-social.png",
 } as const
 
 export const NAVIGATION = [
