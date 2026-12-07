@@ -56,3 +56,29 @@ prose-content {
     }
   }
 }
+
+.writeup-article prose-content table {
+  display: table;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  table-layout: auto;
+  margin-inline: 0;
+  overflow: visible;
+
+  thead,
+  tr {
+    border: 0;
+  }
+
+  :is(th, td) {
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :is(th, td) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

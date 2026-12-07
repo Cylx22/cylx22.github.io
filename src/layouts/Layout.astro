@@ -14,36 +14,50 @@ import "@/styles/layout.css"
 import "@/styles/icon-button.css"
 import "@/styles/bar.css"
 import "@/styles/shape.css"
+import "@/styles/writeup-ui.css"
 
 import Footer from "@/components/Footer.astro"
 import MetaHead from "@/components/MetaHead.astro"
 import Sidebar from "@/components/Sidebar.astro"
 import { SITE } from "@/consts"
 
-type Props = { crumbs?: { label: string; href: string }[] }
+type Props = {
+  crumbs?: { label: string; href: string }[]
+  sectionHref?: string
+}
 
-const { crumbs } = Astro.props
+const { crumbs, sectionHref } = Astro.props
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
   <MetaHead>
     <slot name="head" />
   </MetaHead>
+
   <body>
     <page-grid>
       <page-header>
         <page-nav>
-          <Sidebar crumbs={crumbs}
-            ><slot name="actions" slot="actions" /></Sidebar
-          >
+          <Sidebar crumbs={crumbs} sectionHref={sectionHref}>
+            <slot name="actions" slot="actions" />
+          </Sidebar>
         </page-nav>
+
         {Astro.slots.has("toc") && (
-            <page-toc><slot name="toc" /></page-toc>
-          )}
+          <page-toc>
+            <slot name="toc" />
+          </page-toc>
+        )}
       </page-header>
+
       <page-content>
-        <main><slot /></main>
-        <page-footer><Footer /></page-footer>
+        <main>
+          <slot />
+        </main>
+
+        <page-footer>
+          <Footer />
+        </page-footer>
       </page-content>
     </page-grid>
   </body>

@@ -18,6 +18,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
       "ansi,bat,bash,batch,cmd,console,powershell,ps,ps1,psd1,psm1,sh,shell,shellscript,shellsession,text,zsh":
         {
           showLineNumbers: false,
+          frame: "none",
         },
     },
   },
@@ -26,7 +27,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
     codeFontFamily: "var(--font-mono)",
     codeBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
     borderColor: "var(--border)",
-    borderRadius: "0",
+    borderRadius: "8px",
     uiFontFamily: "var(--font-sans)",
     lineNumbers: {
       foreground: "var(--muted-foreground)",
@@ -44,6 +45,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
       terminalTitlebarBackground: "transparent",
       terminalTitlebarBorderBottomColor: "transparent",
       terminalTitlebarForeground: "var(--muted-foreground)",
+      terminalTitlebarDotsOpacity: "0",
     },
     textMarkers: {
       backgroundOpacity: "25%",

@@ -30,27 +30,14 @@ const blog = defineCollection({
       order: z.number().optional(),
       tags: z.array(z.string()).optional(),
       category: z.enum([
-        "write-ups",
-        "research",
-        "methodology",
-        "other",
+        "write-ups", "research", "methodology", "other",
       ]).default("other"),
-      platform: z.enum([
-        "hackthebox",
-      ]).optional(),
-      difficulty: z.enum([
-        "easy",
-        "medium",
-        "hard",
-        "insane",
-      ]).optional(),
-      os: z.enum([
-        "windows",
-        "linux",
-        "other",
-      ]).optional(),
+      platform: z.enum(["hackthebox"]).optional(),
+      difficulty: z.enum(["easy", "medium", "hard", "insane"]).optional(),
+      os: z.enum(["windows", "linux", "other"]).optional(),
       authors: z.array(reference("authors")),
       image: image().optional(),
+      thumbnail: image().optional(),
       draft: z.boolean().optional(),
     }),
 })

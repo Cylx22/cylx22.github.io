@@ -3,13 +3,20 @@ import ThemeToggle from "@/components/ThemeToggle.astro"
 import { NAVIGATION, SITE } from "@/consts"
 import { normalizePath } from "@/lib/utils"
 
-type Props = { crumbs?: { label: string; href: string }[] }
+type Props = {
+  crumbs?: { label: string; href: string }[]
+  sectionHref?: string
+}
 
-const { crumbs = [] } = Astro.props
+const { crumbs = [], sectionHref } = Astro.props
+
 const pathname = normalizePath(Astro.url.pathname) || "/"
-const section = NAVIGATION.find(
-  ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
-)
+
+const section =
+  NAVIGATION.find(({ href }) => href === sectionHref) ??
+  NAVIGATION.find(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  )
 ---
 
 <aside data-bar>
@@ -17,17 +24,26 @@ const section = NAVIGATION.find(
     <a href="/" aria-label={SITE.title}>
       <span>Cylx</span>
     </a>
+
     <nav>
       <ul>
         {NAVIGATION.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-              {item === section && crumbs.length > 0 && pathname !== item.href && (
+          <li>
+            <a
+              href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
+              data-section-active={
+                item === section && pathname !== item.href
+                  ? ""
+                  : undefined
+              }
+            >
+              {item.label}
+            </a>
+
+            {item === section &&
+              crumbs.length > 0 &&
+              pathname !== item.href && (
                 <ul>
                   {crumbs.map((crumb, i) => (
                     <li data-depth={i ? 1 : undefined}>
@@ -43,22 +59,26 @@ const section = NAVIGATION.find(
                   ))}
                 </ul>
               )}
+          </li>
+        ))}
+
+        {!section &&
+          crumbs.map((crumb, i) => (
+            <li data-depth={i ? 1 : undefined}>
+              <a
+                href={crumb.href}
+                aria-current={
+                  i === crumbs.length - 1 ? "page" : undefined
+                }
+              >
+                {crumb.label}
+              </a>
             </li>
           ))}
-        {!section &&
-            crumbs.map((crumb, i) => (
-              <li data-depth={i ? 1 : undefined}>
-                <a
-                  href={crumb.href}
-                  aria-current={i === crumbs.length - 1 ? "page" : undefined}
-                >
-                  {crumb.label}
-                </a>
-              </li>
-            ))}
       </ul>
     </nav>
   </sidebar-inner>
+
   <sidebar-toggle>
     <ThemeToggle />
     <slot name="actions" />
@@ -72,7 +92,9 @@ const section = NAVIGATION.find(
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: calc(100svh - var(--page-offset-top) - var(--page-offset-bottom));
+    height: calc(
+      100svh - var(--page-offset-top) - var(--page-offset-bottom)
+    );
 
     @media (width < 64rem) {
       position: static;
@@ -119,6 +141,11 @@ const section = NAVIGATION.find(
     a {
       display: block;
       color: var(--muted-foreground);
+      transition: color 150ms ease;
+
+      &[data-section-active] {
+        color: var(--foreground);
+      }
 
       &:hover,
       &[aria-current="page"] {
@@ -132,9 +159,18 @@ const section = NAVIGATION.find(
 
     ul {
       margin-block-start: var(--space-3xs);
+      margin-block-end: var(--space-3xs);
+      margin-inline-start: .2rem;
+      border-inline-start: 1px solid var(--border);
 
       a {
         margin-inline-start: var(--space-xs);
+        font-size: var(--step--1);
+        overflow-wrap: anywhere;
+      }
+
+      a[aria-current="page"] {
+        color: var(--accent);
       }
 
       li[data-depth="1"] a {

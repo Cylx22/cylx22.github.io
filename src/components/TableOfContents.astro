@@ -8,52 +8,103 @@ type Section = {
   open?: boolean
   headings: MarkdownHeading[]
 }
-type Props = { title: string; sections: Section[] }
+
+type Props = {
+  title: string
+  sections: Section[]
+}
 
 const { title, sections } = Astro.props
 ---
 
 <nav aria-label="Table of contents">
-  <toc-title aria-hidden="true"><span>{title}</span></toc-title>
+  <div class="toc-header">
+    <div class="toc-heading">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 6h11" />
+        <path d="M9 12h11" />
+        <path d="M9 18h11" />
+        <path d="M4 6h.01" />
+        <path d="M4 12h.01" />
+        <path d="M4 18h.01" />
+      </svg>
+
+      <span>On this page</span>
+    </div>
+
+    <progress
+      class="reading-progress"
+      max="100"
+      value="0"
+      aria-label="Reading progress"
+    ></progress>
+
+    <span class="progress-label">0% read</span>
+  </div>
+
   <label data-bar>
-    <input type="checkbox" aria-label="Toggle table of contents">
+    <input
+      type="checkbox"
+      aria-label="Toggle table of contents"
+    />
+
     <svg viewBox="0 0 16 16" aria-hidden="true">
       <circle cx="8" cy="8" r="6.5" />
-      <circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" />
+      <circle
+        cx="8"
+        cy="8"
+        r="6.5"
+        transform="rotate(-90 8 8)"
+      />
     </svg>
+
     <toc-current>{title}</toc-current>
+
     <ChevronIcon aria-hidden="true" />
   </label>
+
   <ul data-bar>
     {sections.map(({ id, label, open, headings }) =>
-        id ? (
-          <li data-group>
-            {headings.length > 0 ? (
-              <details open={open || undefined}>
-                <summary>
-                  <a href={`#${id}`}>{label}</a>
-                  <ChevronIcon aria-hidden="true" />
-                </summary>
-                <ul>
-                  {headings.map(({ depth, slug, text }) => (
-                    <li data-depth={depth}>
-                      <a href={`#${slug}`}>{text}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : (
-              <a href={`#${id}`}>{label}</a>
-            )}
+      id ? (
+        <li data-group>
+          {headings.length > 0 ? (
+            <details open={open || undefined}>
+              <summary>
+                <a href={`#${id}`}>{label}</a>
+                <ChevronIcon aria-hidden="true" />
+              </summary>
+
+              <ul>
+                {headings.map(({ depth, slug, text }) => (
+                  <li data-depth={depth}>
+                    <a href={`#${slug}`}>{text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <a href={`#${id}`}>{label}</a>
+          )}
+        </li>
+      ) : (
+        headings.map(({ depth, slug, text }) => (
+          <li data-depth={depth}>
+            <a href={`#${slug}`}>{text}</a>
           </li>
-        ) : (
-          headings.map(({ depth, slug, text }) => (
-            <li data-depth={depth}>
-              <a href={`#${slug}`}>{text}</a>
-            </li>
-          ))
-        ),
-      )}
+        ))
+      ),
+    )}
   </ul>
 </nav>
 
@@ -77,25 +128,64 @@ const { title, sections } = Astro.props
     }
   }
 
-  toc-title {
-    display: grid;
-    grid-template-rows: 0fr;
+  .toc-header {
+    display: flex;
+    flex-direction: column;
     flex-shrink: 0;
-    font-weight: var(--font-weight-medium);
-
-    > span {
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    &[data-visible] {
-      grid-template-rows: 1fr;
-      margin-block-end: var(--space-2xs);
-    }
+    gap: .75rem;
+    margin-block-end: 1.25rem;
 
     @media (width < 64rem) {
       display: none;
     }
+  }
+
+  .toc-heading {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--foreground);
+    font-size: .75rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+  }
+
+  .reading-progress {
+    display: block;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+
+    &::-webkit-progress-bar {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    &::-webkit-progress-value {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    &::-moz-progress-bar {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+  }
+
+  .progress-label {
+    color: var(--muted-foreground);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
   }
 
   label {
@@ -126,7 +216,7 @@ const { title, sections } = Astro.props
           &:last-child {
             --circumference: calc(2 * pi * 6.5px);
 
-            stroke: var(--muted-foreground);
+            stroke: var(--accent);
             stroke-dasharray: var(--circumference);
             stroke-dashoffset: calc(
               var(--circumference) *
@@ -142,7 +232,7 @@ const { title, sections } = Astro.props
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: var(--muted-foreground);
+        color: var(--accent);
       }
 
       > svg:last-of-type {
@@ -172,18 +262,21 @@ const { title, sections } = Astro.props
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: .5rem;
 
     @media (width < 64rem) {
       display: none;
       position: absolute;
       inset-block-start: 100%;
       inset-inline: 0;
-      max-block-size: 30svh;
+      max-block-size: 40svh;
+      padding: .75rem;
+      border-inline-start: 0;
+      background: var(--background);
+      border-block-end: 1px solid var(--border);
     }
   }
 
@@ -196,14 +289,35 @@ const { title, sections } = Astro.props
   ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xs);
+    gap: .2rem;
+    list-style: none;
 
     a {
+      display: block;
+      padding: .35rem .5rem;
+      border-radius: 4px;
       color: var(--muted-foreground);
+      text-decoration: none;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      transition:
+        color 150ms ease,
+        background-color 150ms ease;
 
-      &:hover,
+      &:hover {
+        color: var(--accent);
+        background: var(--accent-muted);
+      }
+
       &[data-active] {
-        color: var(--foreground);
+        color: var(--accent);
+      }
+
+      &[aria-current="location"] {
+        color: var(--accent);
+        background: var(--accent-muted);
+        box-shadow: inset 2px 0 0 var(--accent);
+        font-weight: var(--font-weight-medium);
       }
     }
 
@@ -217,7 +331,7 @@ const { title, sections } = Astro.props
       summary {
         display: flex;
         align-items: center;
-        gap: 0.375rem;
+        gap: .375rem;
         cursor: pointer;
         list-style: none;
 
@@ -226,6 +340,7 @@ const { title, sections } = Astro.props
         }
 
         a {
+          flex: 1;
           min-inline-size: 0;
         }
 
@@ -238,7 +353,7 @@ const { title, sections } = Astro.props
         }
 
         &:hover svg {
-          color: var(--foreground);
+          color: var(--accent);
         }
       }
 
@@ -254,7 +369,7 @@ const { title, sections } = Astro.props
       }
 
       details:not([open]):has(a[data-active]) summary a {
-        color: var(--foreground);
+        color: var(--accent);
       }
     }
 
@@ -273,6 +388,12 @@ const { title, sections } = Astro.props
       --indent: 2;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    ul a {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -282,35 +403,98 @@ const { title, sections } = Astro.props
     const nav = document.querySelector<HTMLElement>("page-toc nav")
     if (!nav) return
 
+    const articles = document.querySelectorAll<HTMLElement>("main article")
+
+    const progressBar =
+      nav.querySelector<HTMLProgressElement>(".reading-progress")
+
+    const progressLabel =
+      nav.querySelector<HTMLElement>(".progress-label")
+
     const ring = nav.querySelector<SVGElement>("label svg")
-    const mobile = matchMedia("(width < 64rem)")
+
     const progress = () => {
-      if (!ring || !mobile.matches) return
-      const max = document.documentElement.scrollHeight - innerHeight
-      ring.style.setProperty(
-        "--progress",
-        String(max > 0 ? Math.min(scrollY / max, 1) : 0),
-      )
+      const first = articles[0]
+      const last = articles[articles.length - 1]
+
+      if (!first || !last) return
+
+      const start = first.getBoundingClientRect().top + scrollY
+
+      const end =
+        last.getBoundingClientRect().bottom +
+        scrollY -
+        innerHeight
+
+      const distance = end - start
+
+      const ratio =
+        distance > 0
+          ? Math.max(0, Math.min((scrollY - start) / distance, 1))
+          : last.getBoundingClientRect().bottom <= innerHeight
+            ? 1
+            : 0
+
+      const percent = Math.round(ratio * 100)
+
+      if (progressBar) {
+        progressBar.value = percent
+      }
+
+      if (progressLabel) {
+        progressLabel.textContent = `${percent}% read`
+      }
+
+      ring?.style.setProperty("--progress", String(ratio))
     }
-    addEventListener("scroll", progress, { passive: true })
-    mobile.addEventListener("change", progress)
+
+    let progressPending = false
+
+    const scheduleProgress = () => {
+      if (progressPending) return
+
+      progressPending = true
+
+      requestAnimationFrame(() => {
+        progress()
+        progressPending = false
+      })
+    }
+
+    addEventListener("scroll", scheduleProgress, { passive: true })
+    addEventListener("resize", scheduleProgress)
+    addEventListener("load", scheduleProgress, { once: true })
+
+    const resizeObserver = new ResizeObserver(scheduleProgress)
+
+    for (const article of articles) {
+      resizeObserver.observe(article)
+    }
+
     progress()
 
     const seen = new Map<string, number>()
     const links = new Map<Element, HTMLAnchorElement>()
+
     for (const a of nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")) {
       const id = hashId(a.hash)
       const nth = seen.get(id) ?? 0
+
       seen.set(id, nth + 1)
-      const target = document.querySelectorAll(`[id="${CSS.escape(id)}"]`)[nth]
-      if (target) links.set(target, a)
+
+      const target = document.querySelectorAll(
+        `[id="${CSS.escape(id)}"]`,
+      )[nth]
+
+      if (target) {
+        links.set(target, a)
+      }
     }
-    const articles = document.querySelectorAll("main article")
-    const list = nav.querySelector(":scope > ul")
-    const title = nav.querySelector("toc-title")
+
+    const list = nav.querySelector<HTMLElement>(":scope > ul")
     const currentLabel = nav.querySelector("toc-current")
     const toggle = nav.querySelector<HTMLInputElement>("input")
-    const heading = document.querySelector("article > header h1")
+
     if (articles.length === 0 || !list || links.size === 0) return
 
     const fallback = currentLabel?.textContent ?? ""
@@ -331,21 +515,34 @@ const { title, sections } = Astro.props
     }))
 
     const blockOf = new Map<Element, Element>()
+
     for (const target of links.keys()) {
-      const block = target.closest("prose-content > *, article[data-url]")
-      if (block && !blockOf.has(block)) blockOf.set(block, target)
+      const block = target.closest(
+        "prose-content > *, article[data-url]",
+      )
+
+      if (block && !blockOf.has(block)) {
+        blockOf.set(block, target)
+      }
     }
 
     const sectionOf = new Map<Element, Element>()
+
     for (const article of articles) {
       let current = blockOf.get(article)
+
       for (const child of article.children) {
         if (child.tagName === "PROSE-CONTENT") {
           for (const block of child.children) {
             current = blockOf.get(block) ?? current
-            if (current) sectionOf.set(block, current)
+
+            if (current) {
+              sectionOf.set(block, current)
+            }
           }
-        } else if (current) sectionOf.set(child, current)
+        } else if (current) {
+          sectionOf.set(child, current)
+        }
       }
     }
 
@@ -356,22 +553,30 @@ const { title, sections } = Astro.props
       const run = [
         ...list.querySelectorAll<HTMLAnchorElement>("a[data-active]"),
       ]
+
       const first = run[0]
       const last = run[run.length - 1]
+
       if (!first || !run.every((a) => a.checkVisibility())) return
+
       const area = list.getBoundingClientRect()
+
       const runCenter =
         (first.getBoundingClientRect().top +
           last.getBoundingClientRect().bottom) /
         2
+
       list.scrollTo({
         top: list.scrollTop + runCenter - (area.top + area.height / 2),
       })
     }
 
     toggle?.addEventListener("change", () => {
-      if (toggle.checked) center()
+      if (toggle.checked) {
+        center()
+      }
     })
+
     list.addEventListener("click", (event) => {
       if (toggle && (event.target as Element).closest?.("a")) {
         toggle.checked = false
@@ -381,59 +586,81 @@ const { title, sections } = Astro.props
     const observerOptions = {
       rootMargin: `-${scrollPaddingTop}px 0px 0px`,
     }
+
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target === heading) {
-          const past = !entry.isIntersecting
-          title?.toggleAttribute("data-visible", past)
-        } else if (entry.isIntersecting) visible.add(entry.target)
-        else visible.delete(entry.target)
+        if (entry.isIntersecting) {
+          visible.add(entry.target)
+        } else {
+          visible.delete(entry.target)
+        }
       }
 
       const activeTargets = new Set<Element>()
+
       for (const block of visible) {
         const target = sectionOf.get(block)
-        if (target) activeTargets.add(target)
+
+        if (target) {
+          activeTargets.add(target)
+        }
       }
 
       let firstActive: HTMLAnchorElement | undefined
+
       for (const [target, link] of links) {
         const on = activeTargets.has(target)
+
         link.toggleAttribute("data-active", on)
         link.removeAttribute("aria-current")
-        if (on) firstActive ??= link
+
+        if (on) {
+          firstActive ??= link
+        }
       }
+
       firstActive?.setAttribute("aria-current", "location")
 
       if (currentLabel) {
         const label = firstActive?.textContent?.trim() || fallback
-        if (currentLabel.textContent !== label) currentLabel.textContent = label
+
+        if (currentLabel.textContent !== label) {
+          currentLabel.textContent = label
+        }
       }
 
       for (const group of groups) {
-        const active = group.anchors.some((a) => a.hasAttribute("data-active"))
+        const active = group.anchors.some(
+          (a) => a.hasAttribute("data-active"),
+        )
+
         if (active !== group.active) {
           group.active = active
-          if (active) group.details.open = true
+
+          if (active) {
+            group.details.open = true
+          }
         }
       }
 
       let grew = false
+
       for (const target of activeTargets) {
         if (!prevActive.has(target)) {
           grew = true
           break
         }
       }
+
       prevActive = activeTargets
-      if (grew) center()
+
+      if (grew) {
+        center()
+      }
     }, observerOptions)
 
-    for (const block of sectionOf.keys()) observer.observe(block)
-    if (heading) {
-      observer.observe(heading)
-    } else {
-      title?.toggleAttribute("data-visible", true)
+    for (const block of sectionOf.keys()) {
+      observer.observe(block)
     }
   })()
 </script>
